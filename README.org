@@ -1,0 +1,11 @@
+#+title: Snake Game using raylib & C++
+
+* How to run the game
+
+You will need CMake and a C++ compiler.
+
+Use this command
+
+#+begin_example
+cmake -S . -B build && --build build && ./build/snake
+#+end_example
