@@ -52,6 +52,9 @@ int main()
             case GAMEPLAY:
             {
                 DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), BLUE);
+                int step = 100;
+                for(int x = 0; x <= GetScreenWidth(); x += step) DrawLine(x, 0, x, GetScreenHeight(), BLACK);
+                for(int y = 0; y <= GetScreenHeight(); y += step) DrawLine(0, y, GetScreenWidth(), y, BLACK);
             }
             break;
             case ENDING:
