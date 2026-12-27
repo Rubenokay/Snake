@@ -1,0 +1,8 @@
+*
+!.gitignore
+!*.cpp
+!*.h
+!CMakeLists.txt
+!README.org
+!assets/
+!assets/*.png
