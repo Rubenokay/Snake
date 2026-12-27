@@ -10,8 +10,6 @@ int main()
     InitWindow(1400, 1100, "Snake");
     SetTargetFPS(60);
 
-    const int c = 24;
-
     enum GameScreen currentScreen = TITLE;
 
     while (!WindowShouldClose())
@@ -52,9 +50,18 @@ int main()
             case GAMEPLAY:
             {
                 DrawRectangle(0, 0, GetScreenWidth(), GetScreenHeight(), BLUE);
-                int step = 100;
+                //Map
+                int step = 100, mapX = GetScreenWidth()/3 - 53, mapY = GetScreenHeight()/5 + 12;
+                DrawRectangle(mapX, mapY, 1000, 1000, RED);
                 for(int x = 0; x <= GetScreenWidth(); x += step) DrawLine(x, 0, x, GetScreenHeight(), BLACK);
                 for(int y = 0; y <= GetScreenHeight(); y += step) DrawLine(0, y, GetScreenWidth(), y, BLACK);
+                //
+                // Collision Lines
+                DrawLine(mapX, mapY, mapX*2+200, mapY*2-300, GREEN);
+                DrawLine(mapX*2+200, mapY*2-300, mapX*2+200, mapY*2+700, GREEN);
+                DrawLine(mapX*2+200, mapY*2+700, mapX, mapY*2+700, GREEN);
+                DrawLine(mapX, mapY*2+700, mapX, mapY, GREEN);
+
             }
             break;
             case ENDING:
