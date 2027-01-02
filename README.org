@@ -9,3 +9,5 @@ Use this command
 #+begin_example
 cmake -S . -B build && --build build && ./build/snake
 #+end_example
+
+* TODO Make lines resizable, does not show up well in windows currently
