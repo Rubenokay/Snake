@@ -10,6 +10,9 @@ int main()
     InitWindow(1400, 1100, "Snake");
     SetTargetFPS(60);
 
+    Texture2D player = LoadTexture("./assets/snake-spritesheet.png");//Center is 1300, 800 for linux
+    Vector2 startingPosition = { 1300.0f,  800.0f };
+
     enum GameScreen currentScreen = TITLE;
 
     while (!WindowShouldClose())
@@ -61,6 +64,15 @@ int main()
                 DrawLine(mapX*2+200, mapY*2-300, mapX*2+200, mapY*2+700, GREEN);
                 DrawLine(mapX*2+200, mapY*2+700, mapX, mapY*2+700, GREEN);
                 DrawLine(mapX, mapY*2+700, mapX, mapY, GREEN);
+                //
+                //Player
+                int sprtsColumns = 5;
+                int sprtsRows = 3;
+                float spriteWidth = static_cast<float>(player.width / sprtsColumns);
+                float spriteHeight = static_cast<float>(player.height / sprtsRows);
+                Rectangle head = { 2*spriteWidth, 1*spriteHeight, spriteWidth, spriteHeight };
+                Rectangle headSpawn = { 1300.0f, 800.0f, spriteWidth*2, spriteHeight*2 };
+                DrawTexturePro(player, head, headSpawn, { 0.0f, 0.0f, }, 0.0f, WHITE);
 
             }
             break;
